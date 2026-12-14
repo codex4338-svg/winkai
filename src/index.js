@@ -70,7 +70,9 @@ async function handleReply(request, env) {
   }
 
   if (!aiResponse.ok) {
-    return json({ error: "The AI is busy right now. Please try again in a moment." }, 502);
+    // DEBUG: remove after fixing
+    const detail = await aiResponse.text();
+    return json({ error: `DEBUG Gemini ${aiResponse.status}: ${detail.slice(0, 400)}` }, 502);
   }
 
   const data = await aiResponse.json();
