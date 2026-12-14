@@ -43,10 +43,28 @@
       font-size: 16px;
       line-height: 1.6;
       color: var(--ink);
-      background: var(--bg);
+      background: linear-gradient(180deg, #fbeaf5 0%, #f3ecff 45%, #fdf9ff 100%);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
+    }
+
+    /* Colour wash behind the page (pink, purple, and a touch of amber) */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      background:
+        radial-gradient(70% 60% at 0% 0%, rgba(236, 72, 153, 0.55) 0%, transparent 70%),
+        radial-gradient(65% 60% at 100% 0%, rgba(139, 92, 246, 0.55) 0%, transparent 70%),
+        radial-gradient(60% 50% at 50% 100%, rgba(192, 132, 252, 0.45) 0%, transparent 70%),
+        radial-gradient(40% 40% at 90% 55%, rgba(251, 146, 60, 0.28) 0%, transparent 70%),
+        radial-gradient(35% 35% at 10% 60%, rgba(244, 114, 182, 0.25) 0%, transparent 70%);
+    }
+
+    /* Fine grain texture over the whole page */
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      opacity: 0.08; mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
     }
 
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
