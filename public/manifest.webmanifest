@@ -1,0 +1,15 @@
+{
+  "name": "WinkAI: Say the right thing, with a wink",
+  "short_name": "WinkAI",
+  "description": "Paste their message, pick a vibe, and get replies that sound like you.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fdfbff",
+  "theme_color": "#7c4dff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
