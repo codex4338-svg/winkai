@@ -88,21 +88,26 @@ async function handleReply(request, env) {
   }
 
   // 3. DEBUG: save to Supabase and show any error on the page
-  const saveRes = await fetch(`${env.SUPABASE_URL}/rest/v1/replies`, {
-    method: "POST",
-    headers: {
-      apikey: env.SUPABASE_SERVICE_ROLE_KEY,
-      "Content-Type": "application/json",
-      Prefer: "return=minimal",
-    },
-    body: JSON.stringify({
-      incoming_message: message,
-      tone,
-      reply_1: replies[0],
-      reply_2: replies[1],
-      reply_3: replies[2],
-    }),
-  });
+  let saveRes;
+  try {
+    saveRes = await fetch(`${env.SUPABASE_URL}/rest/v1/replies`, {
+      method: "POST",
+      headers: {
+        apikey: env.SUPABASE_SERVICE_ROLE_KEY,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        incoming_message: message,
+        tone,
+        reply_1: replies[0],
+        reply_2: replies[1],
+        reply_3: replies[2],
+      }),
+    });
+  } catch (err) {
+    return json({ error: `DEBUG Supabase request failed: ${String(err.message || err)}` }, 502);
+  }
   if (!saveRes.ok) {
     const detail = await saveRes.text();
     return json({ error: `DEBUG Supabase ${saveRes.status}: ${detail.slice(0, 400)}` }, 502);
