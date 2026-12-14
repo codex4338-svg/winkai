@@ -6,7 +6,7 @@ const TONES = ["Playful", "Confident", "Sweet", "Witty"];
 const MAX_LENGTH = 500;
 
 // Check this model name on Google's model list before launch, since names change.
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 const SYSTEM_PROMPT = `You help people write flirty, friendly replies to messages they've received from someone they're interested in. Write 3 short replies (1 to 2 sentences each) that match the requested tone. Keep them respectful, playful, and never pushy, sexual, or manipulative. If the message suggests discomfort, a "no," or the other person isn't interested, say so kindly and suggest a respectful reply instead. Return the replies as a numbered list with nothing else.`;
 
@@ -70,9 +70,7 @@ async function handleReply(request, env) {
   }
 
   if (!aiResponse.ok) {
-    // DEBUG: remove after fixing
-    const detail = await aiResponse.text();
-    return json({ error: `DEBUG Gemini ${aiResponse.status}: ${detail.slice(0, 400)}` }, 502);
+    return json({ error: "The AI is busy right now. Please try again in a moment." }, 502);
   }
 
   const data = await aiResponse.json();
