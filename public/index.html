@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>WinkAI: Say the right thing, with a wink</title>
   <meta name="description" content="Paste their message, pick a vibe, and get replies that sound like you." />
+  <meta name="theme-color" content="#7c4dff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="WinkAI" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <style>
     /* ---------- Design tokens ---------- */
     :root {
@@ -600,6 +606,14 @@
     document.querySelectorAll(".feature").forEach((el) => observer.observe(el));
 
     updateState();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
   </script>
 
 </body>
