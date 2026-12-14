@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" width="420" height="120" role="img" aria-label="WinkAI logo">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0407f"/>
+      <stop offset="1" stop-color="#7c4dff"/>
+    </linearGradient>
+  </defs>
+  <!-- Mark: speech bubble with a wink -->
+  <rect x="8" y="12" width="96" height="96" rx="26" fill="url(#g)"/>
+  <rect x="26" y="30" width="60" height="44" rx="16" fill="#ffffff"/>
+  <path d="M44 70 L38 88 L62 74 Z" fill="#ffffff"/>
+  <circle cx="45" cy="52" r="5" fill="#e0407f"/>
+  <path d="M61 54 Q67 44 73 54" fill="none" stroke="#e0407f" stroke-width="4" stroke-linecap="round"/>
+  <!-- Wordmark -->
+  <text x="124" y="78" font-family="Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="58" font-weight="700" letter-spacing="-1.5" fill="#1b1726">Wink<tspan fill="#e0407f">AI</tspan></text>
+</svg>
