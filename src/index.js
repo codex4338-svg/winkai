@@ -10,6 +10,24 @@ const GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 const SYSTEM_PROMPT = `You help people write flirty, friendly replies to messages they've received from someone they're interested in. Write 3 short replies (1 to 2 sentences each) that match the requested tone. Keep them respectful, playful, and never pushy, sexual, or manipulative. If the message suggests discomfort, a "no," or the other person isn't interested, say so kindly and suggest a respectful reply instead. Return the replies as a numbered list with nothing else.`;
 
+// Rate limit: each visitor (by IP) can generate this many replies per hour.
+const RATE_LIMIT = 10;
+const WINDOW_MS = 60 * 60 * 1000;
+const hits = new Map();
+
+function isOverLimit(ip) {
+  const now = Date.now();
+  if (hits.size > 10000) hits.clear(); // keep memory small
+  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= RATE_LIMIT) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  return false;
+}
+
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -20,6 +38,11 @@ function json(body, status = 200) {
 async function handleReply(request, env) {
   if (request.method !== "POST") {
     return json({ error: "Method not allowed." }, 405);
+  }
+
+  const ip = request.headers.get("cf-connecting-ip") || "unknown";
+  if (isOverLimit(ip)) {
+    return json({ error: "You've reached the limit for now. Please try again in an hour." }, 429);
   }
 
   // 1. Validate input
@@ -87,10 +110,9 @@ async function handleReply(request, env) {
     return json({ error: "Couldn't create three replies. Please try again." }, 502);
   }
 
-  // 3. DEBUG: save to Supabase and show any error on the page
-  let saveRes;
+  // 3. Save to Supabase. A failed save should not stop the visitor getting replies.
   try {
-    saveRes = await fetch(`${env.SUPABASE_URL}/rest/v1/replies`, {
+    await fetch(`${env.SUPABASE_URL}/rest/v1/replies`, {
       method: "POST",
       headers: {
         apikey: env.SUPABASE_SERVICE_ROLE_KEY,
@@ -105,12 +127,8 @@ async function handleReply(request, env) {
         reply_3: replies[2],
       }),
     });
-  } catch (err) {
-    return json({ error: `DEBUG Supabase request failed: ${String(err.message || err)}` }, 502);
-  }
-  if (!saveRes.ok) {
-    const detail = await saveRes.text();
-    return json({ error: `DEBUG Supabase ${saveRes.status}: ${detail.slice(0, 400)}` }, 502);
+  } catch {
+    console.error("Could not save reply to Supabase");
   }
 
   // 4. Return replies to the site
